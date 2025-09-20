@@ -7,6 +7,7 @@ interface FileEntry {
   name: string;
   type: 'file' | 'directory';
   path: string;
+  emoji?: string;
 }
 
 interface InboxProps {

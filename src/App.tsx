@@ -1,10 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
-import { Box, CssBaseline, AppBar, Toolbar, Typography, Drawer, List, ListItem, ListItemText, ThemeProvider, createTheme, CircularProgress, Tooltip, IconButton, Dialog, DialogTitle, DialogContent, TextField, DialogActions, Button } from '@mui/material';
-import CreateNewFolderIcon from '@mui/icons-material/CreateNewFolder';
 import Inbox from './Inbox';
-
-const drawerWidth = 240;
+import ManageFoldersDialog from './ManageFoldersDialog';
+import { AppBar, Toolbar, Typography, Button, IconButton, Box, CircularProgress, Alert, ThemeProvider, CssBaseline, Drawer, List, ListItem, ListItemText, ListItemIcon, Tooltip, Dialog, DialogTitle, DialogContent, DialogActions, TextField } from '@mui/material';
+import { createTheme } from '@mui/material/styles';
+import CreateNewFolderIcon from '@mui/icons-material/CreateNewFolder';
+import SettingsIcon from '@mui/icons-material/Settings';
 
 const darkTheme = createTheme({
   palette: {
@@ -12,13 +13,14 @@ const darkTheme = createTheme({
   },
 });
 
-export interface FileEntry {
+const drawerWidth = 240;
+
+interface FileEntry {
   name: string;
   type: 'file' | 'directory';
   path: string;
-  emoji?: string; // Make emoji optional
+  emoji?: string;
 }
-
 function App() {
   const [unsorted, setUnsorted] = useState<FileEntry[]>([]);
   const [organized, setOrganized] = useState<FileEntry[]>([]);
@@ -27,6 +29,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [createFolderDialogOpen, setCreateFolderDialogOpen] = useState(false);
   const [newFolderName, setNewFolderName] = useState('');
+  const [manageFoldersDialogOpen, setManageFoldersDialogOpen] = useState(false); // New state for manage folders dialog
 
   const fetchFiles = useCallback(async () => {
     try {
@@ -60,6 +63,11 @@ function App() {
     setCreateFolderDialogOpen(false);
   };
 
+  const handleManageFoldersClose = () => {
+    setManageFoldersDialogOpen(false);
+    fetchFiles(); // Refresh main app data after managing folders
+  };
+
   return (
     <ThemeProvider theme={darkTheme}>
       <Box sx={{ display: 'flex' }}>
@@ -80,6 +88,10 @@ function App() {
                 <ListItemText primary={`${folder.emoji || '📁'} ${folder.name}`} />
               </ListItem>
             ))}
+            <ListItem button onClick={() => setManageFoldersDialogOpen(true)}> {/* New Manage Folders button */}
+              <ListItemIcon><SettingsIcon /></ListItemIcon>
+              <ListItemText primary="Manage Folders" />
+            </ListItem>
           </List>
         </Drawer>
         <Box component="main" sx={{ flexGrow: 1, bgcolor: 'background.default', p: 3 }}>
@@ -111,6 +123,13 @@ function App() {
           <Button onClick={handleCreateFolderConfirm}>Create</Button>
         </DialogActions>
       </Dialog>
+
+      {/* Manage Folders Dialog */}
+      <ManageFoldersDialog
+        open={manageFoldersDialogOpen}
+        onClose={handleManageFoldersClose}
+        onFoldersUpdated={fetchFiles}
+      />
     </ThemeProvider>
   );
 }
