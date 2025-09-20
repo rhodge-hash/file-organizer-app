@@ -42,7 +42,7 @@ This project consists of two parts: a backend server and a frontend client. You 
 
 ### Installation & Setup
 
-1.  **Clone the repository (once on GitHub):**
+1.  **Clone the repository:**
     ```bash
     git clone <repository-url>
     cd intelligent-file-organizer
@@ -58,7 +58,7 @@ This project consists of two parts: a backend server and a frontend client. You 
     cd server
     npm install
     cd ..
-    ```
+    ``````
 
 ### Running the Application
 
@@ -76,3 +76,5 @@ This project consists of two parts: a backend server and a frontend client. You 
     npm run dev
     ```
     The application will be available at `http://localhost:5173`.
+
+**Note:** Recent startup issues related to missing React hooks and Material-UI component imports have been resolved. The application should now load and function correctly.

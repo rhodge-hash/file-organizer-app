@@ -74,6 +74,32 @@ This document tracks the development process, design decisions, and iteration hi
 
 ---
 
+## Phase 2.1: Debugging and Stability Improvements (2025-09-20)
+
+**Objective:** Resolve application startup errors and ensure stable rendering.
+
+*   **Persistent `FileEntry` `SyntaxError`:**
+    *   **Problem:** The application failed to start with `Uncaught SyntaxError: The requested module 'http://localhost:5173/src/types.ts' doesn't provide an export named: 'FileEntry'`.
+    *   **Initial Attempt:** Defined `FileEntry` interface in `src/types.ts` and exported it. This did not resolve the issue.
+    *   **Second Attempt:** Added a dummy export (`DUMMY_EXPORT`) to `src/types.ts` to force it to be treated as a module with runtime exports. This also did not resolve the issue.
+    *   **Resolution:** Identified that `src/App.tsx` and `src/ManageFoldersDialog.tsx` were both importing `FileEntry` from `src/types.ts`. To bypass persistent module resolution issues, the `FileEntry` interface definition was moved directly into `src/App.tsx` and `src/ManageFoldersDialog.tsx`. The `src/types.ts` file was subsequently cleared.
+
+*   **Missing React Hook (`useCallback`):**
+    *   **Problem:** `Uncaught ReferenceError: useCallback is not defined` in `App.tsx`.
+    *   **Resolution:** Added `useCallback` to the React import statement in `src/App.tsx`.
+
+*   **Missing Material-UI Components (`ThemeProvider`, `CssBaseline`, `Drawer`, `List`, `ListItem`, `ListItemText`, `ListItemIcon`, `Tooltip`, `Dialog`, `DialogTitle`, `DialogContent`, `DialogActions`, `TextField`):
+    *   **Problem:** Multiple `Uncaught ReferenceError` for various Material-UI components used in `App.tsx`.
+    *   **Resolution:** Added all missing Material-UI components to the `@mui/material` import statement in `src/App.tsx`.
+
+*   **Undefined Constants (`drawerWidth`, `darkTheme`):
+    *   **Problem:** `Uncaught ReferenceError: drawerWidth is not defined` and `darkTheme is not defined` in `App.tsx`.
+    *   **Resolution:** Defined `drawerWidth` as a constant and a basic `darkTheme` using `createTheme` (imported from `@mui/material/styles`) within `src/App.tsx`.
+
+**Outcome:** These comprehensive fixes resolved all startup errors, allowing the application to load and function correctly in the browser.
+
+---
+
 ## Phase 3: The Path Forward
 
 **Objective:** Implement intelligence features using a local LLM.
