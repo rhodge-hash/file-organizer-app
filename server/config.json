@@ -1,0 +1,32 @@
+{
+  "organizedFolders": [
+    {
+      "name": "Documents",
+      "emoji": "📄"
+    },
+    {
+      "name": "Media",
+      "emoji": "🖼️"
+    },
+    {
+      "name": "Scripts",
+      "emoji": "📜"
+    },
+    {
+      "name": "Archives",
+      "emoji": "🗄️"
+    },
+    {
+      "name": "Code",
+      "emoji": "💻"
+    },
+    {
+      "name": "Work",
+      "emoji": "💼"
+    },
+    {
+      "name": "misc",
+      "emoji": "📦"
+    }
+  ]
+}
